@@ -222,6 +222,23 @@
       "message": "_artifacts/.gitignore",
       "revId": "9de65953ec071a09752deb5f2495235326dfcc75",
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8453b8e0_5ec4ac33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1166465
+      },
+      "writtenOn": "2025-11-15T05:04:37Z",
+      "side": 1,
+      "message": "//gerrit.googlesource",
+      "revId": "9de65953ec071a09752deb5f2495235326dfcc75",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     }
   ]
 }
