@@ -160,6 +160,19 @@
     </div> <!-- Container -->
   </div> <!-- Site-content -->
   {call customFooter variant="'' + ($customVariant ?? '')" /}
+  <script type="module">
+    if (document.querySelector('.mermaid')) {lb}
+      import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')
+        .then(m => {lb}
+          m.default.initialize({lb}
+            startOnLoad: false,
+            theme: 'redux',
+            sequence: {lb} showSequenceNumbers: true {rb},
+          {rb});
+          m.default.run({lb} querySelector: '.mermaid' {rb});
+        {rb});
+    {rb}
+  </script>
 </body>
 </html>
 {/template}

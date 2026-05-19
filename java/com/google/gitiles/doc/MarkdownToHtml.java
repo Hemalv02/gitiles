@@ -309,7 +309,15 @@ public class MarkdownToHtml implements Visitor {
 
   @Override
   public void visit(FencedCodeBlock node) {
-    codeInPre(node.getInfo(), node.getLiteral());
+    String info = node.getInfo();
+    if (info != null) {
+      String firstWord = info.trim().split("\\s+", 2)[0];
+      if ("mermaid".equalsIgnoreCase(firstWord)) {
+        html.open("div").attribute("class", "mermaid").appendAndEscape(node.getLiteral()).close("div");
+        return;
+      }
+    }
+    codeInPre(info, node.getLiteral());
   }
 
   @Override
