@@ -42,7 +42,10 @@ import java.util.Set;
 import javax.servlet.Servlet;
 import javax.servlet.http.HttpServletRequest;
 import org.eclipse.jetty.server.Handler;
+import org.eclipse.jetty.server.HttpConfiguration;
+import org.eclipse.jetty.server.HttpConnectionFactory;
 import org.eclipse.jetty.server.Server;
+import org.eclipse.jetty.server.ServerConnector;
 import org.eclipse.jetty.server.handler.ContextHandler;
 import org.eclipse.jetty.server.handler.ContextHandlerCollection;
 import org.eclipse.jetty.server.handler.ResourceHandler;
@@ -110,7 +113,13 @@ class DevServer {
     }
     this.cfg = cfg;
 
-    httpd = new Server(cfg.getInt("gitiles", null, "port", 8080));
+    httpd = new Server();
+    HttpConfiguration httpConfig = new HttpConfiguration();
+    httpConfig.setRequestHeaderSize(
+        cfg.getInt("gitiles", null, "requestHeaderSize", 64 * 1024));
+    ServerConnector connector = new ServerConnector(httpd, new HttpConnectionFactory(httpConfig));
+    connector.setPort(cfg.getInt("gitiles", null, "port", 8080));
+    httpd.addConnector(connector);
     httpd.setHandler(handler());
   }
 
