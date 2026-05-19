@@ -315,6 +315,29 @@ Supported languages include:
 * vhdl
 |||---|||
 
+### Mermaid diagrams
+
+A fenced code block tagged `mermaid` is rendered as a [Mermaid] diagram
+instead of as syntax-highlighted source. The block body is passed verbatim
+to the Mermaid library, which is lazily loaded from a CDN only on pages
+that contain at least one diagram.
+
+````
+```mermaid
+graph LR
+  A[Client] --> B(Gitiles)
+  B --> C{Repository}
+  C -->|markdown| D[Rendered HTML]
+  C -->|source| E[Highlighted code]
+```
+````
+
+See the [Mermaid documentation][mermaid-docs] for the full set of diagram
+types (flowcharts, sequence, class, state, ER, Gantt, etc.).
+
+[Mermaid]: https://mermaid.js.org/
+[mermaid-docs]: https://mermaid.js.org/intro/
+
 ### Horizontal rules
 
 If `markdown.ghthematicbreak` is true, a horizontal rule can be
